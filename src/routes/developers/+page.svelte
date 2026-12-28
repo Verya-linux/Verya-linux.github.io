@@ -154,7 +154,9 @@ veyr verify org.example.MyApp
 veyr remove org.example.MyApp`;
 	const convertCode = `veyr convert my-app.vapp --to installable --output my-app.vapply
 veyr convert my-app.vapply --to portable --output my-app.vapp`;
-	const signCode = `veyra-builder build ./my-app \\
+	const signCode = `veyra-builder keygen --key-file ./key.hex --public-file ./key.pub.hex
+
+veyra-builder build ./my-app \\
   --kind installable \\
   --key-file ./key.hex \\
   --key-id my-key \\
